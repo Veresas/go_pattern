@@ -17,6 +17,16 @@
 //		}
 //	}
 //
+// CreateUser генерирует тестовый JWT токен
+// @Summary Получить dev ID-токен
+// @Description Генерирует фейковый ID-токен для разработки. Только для отладки!
+// @Tags dev
+// @Accept  json
+// @Produce  json
+// @Success 200 {object} model.TokenResponse
+// @Failure 500 {object} model.ErrorResponse
+// @Router /dev/token [get]
+//
 //	func (h *UserHandler) CreateUser(c *gin.Context) {
 //		ctx := c.Request.Context()
 //		logger := logger.MergeLoggerFromContext(ctx, `{"layer":"handler","module":"UserHandler"}`, "CreateUser")

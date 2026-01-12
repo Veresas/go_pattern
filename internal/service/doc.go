@@ -4,25 +4,34 @@
 // Они инкапсулируют бизнес-логику и координируют работу с несколькими repositories.
 //
 // Стандартная структура сервиса:
+// const mainPageServiceLoggerConf = `{"layer":"service","module":"MainPageService"}`
 //
-//	type UserService interface {
-//		CreateUser(ctx context.Context, user *User) error
-//		GetUser(ctx context.Context, id string) (*User, error)
-//		UpdateUser(ctx context.Context, id string, user *User) error
-//		DeleteUser(ctx context.Context, id string) error
-//	}
+//			type UserService interface {
+//				CreateUser(ctx context.Context, user *User) error
+//				GetUser(ctx context.Context, id string) (*User, error)
+//				UpdateUser(ctx context.Context, id string, user *User) error
+//				DeleteUser(ctx context.Context, id string) error
+//			}
 //
-//	type userService struct {
-//		userRepo repository.UserRepository
-//		logger   *zap.Logger
-//	}
+//		 type UserService_UserRepository interface {
 //
-//	func NewUserService(userRepo repository.UserRepository) UserService {
-//		return &userService{
-//			userRepo: userRepo,
-//			logger:   logger.NewModuleLogger("service", "UserService"),
+//		 }
+//
+//			type userService struct {
+//				userRepo UserService_UserRepository
+//				logger   *zap.Logger
+//			}
+//
+//			func NewUserService(userRepo UserService_UserRepository) UserService {
+//				return &userService{
+//					userRepo: userRepo,
+//					logger:   logger.NewModuleLogger("service", "UserService"),
+//				}
+//			}
+//
+//	 func .... {
+//	 	log := logger.MergeLoggerFromContext(ctx, mainPageServiceLoggerConf, "name")
 //		}
-//	}
 //
 // Best practices:
 //   - Сервисы должны принимать repositories через конструктор (dependency injection)

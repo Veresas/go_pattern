@@ -5,19 +5,12 @@
 //
 // Стандартная структура repository:
 //
-//	type UserRepository interface {
-//		Create(ctx context.Context, user *User) error
-//		GetByID(ctx context.Context, id string) (*User, error)
-//		Update(ctx context.Context, user *User) error
-//		Delete(ctx context.Context, id string) error
-//	}
-//
-//	type userRepo struct {
+//	type UserRepo struct {
 //		db     *pgxpool.Pool
 //		logger *zap.Logger
 //	}
 //
-//	func NewUserRepo(db *pgxpool.Pool) UserRepository {
+//	func NewUserRepo(db *pgxpool.Pool) *UserRepo {
 //		return &userRepo{
 //			db:     db,
 //			logger: logger.NewModuleLogger("repository", "UserRepo"),
@@ -35,6 +28,8 @@
 //		}
 //		return &user, nil
 //	}
+//
+//	var _ service.UserService_UserRepository = (*UserRepo)(nil)
 //
 // Best practices:
 //   - Используйте интерфейсы для repositories для упрощения тестирования
